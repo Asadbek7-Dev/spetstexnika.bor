@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volvo Pro Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">VOLVO<span>PRO</span></div>
+        <div class="nav-right">
+            <span id="mode-toggle" onclick="toggleTheme()">🌙</span>
+            <a href="tel:+998770909020" class="phone-link">+998 77 090 90 20</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <video autoplay muted loop playsinline id="hero-vid">
+            <source src="SIZNING_VIDEO_URL.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay">
+            <h1>VOLVO EKSKAVATORLARI</h1>
+            <p>Faqat Volvo — Faqat sifat</p>
+        </div>
+    </section>
+
+    <!-- Xizmatlar bloklari (image_994b03.png dagi kabi) -->
+    <section class="services">
+        <div class="s-container">
+            <div class="s-box yellow">
+                <div class="s-content">
+                    <h3>EKSKAVATOR</h3>
+                    <p>Qazish, sindirish va yer tayyorlash</p>
+                </div>
+                <div class="s-number">01</div>
+            </div>
+            <div class="s-box black">
+                <div class="s-content">
+                    <h3>SOMASVAL</h3>
+                    <p>Katta hajmdagi yuklarni tashish</p>
+                </div>
+                <div class="s-number">02</div>
+            </div>
+            <div class="s-box yellow">
+                <div class="s-content">
+                    <h3>KRAN</h3>
+                    <p>Materiallarni ko'tarish va o'rnatish</p>
+                </div>
+                <div class="s-number">03</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="main-layout">
+        <aside class="filter-sidebar">
+            <div class="filter-box">
+                <h3>🔍 QIDIRUV</h3>
+                <div class="filter-item">
+                    <label>Vazn: <span id="weight-text">50</span> t</label>
+                    <input type="range" id="weight-range" min="5" max="50" value="50" oninput="renderData()">
+                </div>
+                <div class="filter-item">
+                    <label>Yurish tizimi:</label>
+                    <div class="chip-container">
+                        <button class="chip active" onclick="setType('all', this)">Barchasi</button>
+                        <button class="chip" onclick="setType('Balonli', this)">Balonli</button>
+                        <button class="chip" onclick="setType('Sepli', this)">Sepli</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="catalog-grid" id="catalog"></section>
+    </div>
+
+    <!-- Ijtimoiy tarmoqlar -->
+    <div class="social-side">
+        <a href="https://t.me/Otabek8677" class="soc-btn tg"><i class="fab fa-telegram-plane"></i> <span>Telegram</span></a>
+        <a href="https://instagram.com/otabek_volvo" class="soc-btn in"><i class="fab fa-instagram"></i> <span>Instagram</span></a>
+        <a href="https://wa.me/998770909020" class="soc-btn wa"><i class="fab fa-whatsapp"></i> <span>WhatsApp</span></a>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
