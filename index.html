@@ -1,88 +1,506 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="light">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Volvo Pro Center</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-</head>
-<body>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spetstexnika Bor | Professional Xizmatlar</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #ffcc00; /* Qurilish sariq rangi */
+        --bg-color: #ffffff;
+        --text-color: #1a1a1a;
+        --card-bg: #262626;
+        --card-text: #ffffff;
+        --nav-bg: #1a1a1a;
+        --transition: all 0.3s ease;
+      }
 
-    <header class="navbar">
-        <div class="logo">VOLVO<span>PRO</span></div>
-        <div class="nav-right">
-            <span id="mode-toggle" onclick="toggleTheme()">🌙</span>
-            <a href="tel:+998770909020" class="phone-link">+998 77 090 90 20</a>
-        </div>
-    </header>
+      [data-theme="dark"] {
+        --bg-color: #121212;
+        --text-color: #f5f5f5;
+        --nav-bg: #000000;
+      }
 
-    <section class="hero">
-        <video autoplay muted loop playsinline id="hero-vid">
-            <source src="SIZNING_VIDEO_URL.mp4" type="video/mp4">
-        </video>
-        <div class="hero-overlay">
-            <h1>VOLVO EKSKAVATORLARI</h1>
-            <p>Faqat Volvo — Faqat sifat</p>
-        </div>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Arial", sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: var(--transition);
+        line-height: 1.6;
+      }
+
+      /* Navbar */
+      nav {
+        background-color: var(--nav-bg);
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .logo {
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: var(--primary-color);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 25px;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+
+      .theme-toggle {
+        cursor: pointer;
+        font-size: 1.3rem;
+        background: none;
+        border: none;
+        color: var(--primary-color);
+      }
+
+      /* Hero Section - Yangilangan rasm bilan */
+      .hero {
+        padding: 100px 5%;
+        text-align: center;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1578319439584-104c94d37305?auto=format&fit=crop&q=80&w=1600")
+            no-repeat center center/cover;
+        color: white;
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: var(--primary-color);
+        text-transform: uppercase;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        max-width: 800px;
+        margin-bottom: 30px;
+      }
+
+      /* Xizmatlar qismi (Rasmga mos dizayn) */
+      .services-section {
+        padding: 80px 5%;
+        background-color: var(--primary-color);
+      }
+
+      .service-title {
+        text-align: center;
+        font-size: 3rem;
+        font-weight: 900;
+        color: #000;
+        margin-bottom: 50px;
+      }
+
+      .service-card {
+        background-color: var(--card-bg);
+        color: var(--card-text);
+        display: flex;
+        margin-bottom: 25px;
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .service-card:hover {
+        transform: scale(1.02);
+      }
+
+      .service-card.reverse {
+        flex-direction: row-reverse;
+      }
+
+      .service-number {
+        font-size: 6rem;
+        padding: 40px;
+        min-width: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-right: 2px solid #333;
+        font-weight: 100;
+        opacity: 0.8;
+      }
+
+      .service-card.reverse .service-number {
+        border-right: none;
+        border-left: 2px solid #333;
+      }
+
+      .service-content {
+        padding: 45px;
+        flex-grow: 1;
+      }
+
+      .service-content h3 {
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+        border-bottom: 2px solid var(--primary-color);
+        display: inline-block;
+      }
+
+      .service-content ul {
+        list-style: none;
+        margin-top: 15px;
+      }
+
+      .service-content ul li {
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+      }
+
+      /* Volvo Texnikalar Parki */
+      .volvo-section {
+        padding: 80px 5%;
+      }
+
+      .volvo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-top: 40px;
+      }
+
+      .volvo-card {
+        background: #f9f9f9;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        border-bottom: 5px solid var(--primary-color);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      [data-theme="dark"] .volvo-card {
+        background: #1e1e1e;
+        color: white;
+      }
+
+      .volvo-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: var(--primary-color);
+      }
+
+      /* Aloqa va Izohlar */
+      .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        padding: 80px 5%;
+        background: #f0f0f0;
+      }
+
+      [data-theme="dark"] .contact-container {
+        background: #1a1a1a;
+      }
+
+      .comment-form input,
+      .comment-form textarea {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 15px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background: var(--bg-color);
+        color: var(--text-color);
+      }
+
+      .btn {
+        background-color: var(--primary-color);
+        border: none;
+        padding: 15px 35px;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 5px;
+        text-transform: uppercase;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background-color: #e6b800;
+        transform: translateY(-2px);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 25px;
+        font-size: 2.5rem;
+        margin-top: 30px;
+      }
+
+      .social-links a {
+        color: var(--text-color);
+        transition: var(--transition);
+      }
+
+      .social-links a:hover {
+        color: var(--primary-color);
+        transform: scale(1.2);
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px;
+        background: var(--nav-bg);
+        color: white;
+      }
+
+      @media (max-width: 900px) {
+        .service-card,
+        .service-card.reverse {
+          flex-direction: column;
+        }
+        .service-number {
+          border: none !important;
+          padding: 20px;
+          font-size: 4rem;
+        }
+        .contact-container {
+          grid-template-columns: 1fr;
+        }
+        .hero h1 {
+          font-size: 2.2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Spetstexnika Bor</div>
+      <ul class="nav-links">
+        <li><a href="#home">Asosiy</a></li>
+        <li><a href="#services">Xizmatlar</a></li>
+        <li><a href="#volvo">Texnikalar</a></li>
+        <li><a href="#contact">Bog'lanish</a></li>
+      </ul>
+      <button class="theme-toggle" id="theme-btn">
+        <i class="fas fa-moon"></i>
+      </button>
+    </nav>
+
+    <section
+      class="hero"
+      id="home"
+      style="
+        background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+          url('images/Gemini_Generated_Image_8eq0m48eq0m48eq0.png')
+            no-repeat center center/cover;
+      "
+    >
+      <div class="hero-content" style="animation: fadeInUp 1s ease-out">
+        <h1
+          style="
+            font-size: 4rem;
+            text-shadow: 4px 4px 0px #000;
+            -webkit-text-stroke: 1px #ffcc00;
+            color: #ffcc00;
+          "
+        >
+          KUCH VA ANIQLIK
+        </h1>
+        <p
+          style="
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            background: rgba(255, 204, 0, 0.2);
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 50px;
+          "
+        >
+          VOLVO TEXNIKALARI BILAN HAR QANDAY TO'SIQNI YENGAMIZ
+        </p>
+        <br /><br />
+        <button
+          class="btn"
+          onclick="location.href='#contact'"
+          style="box-shadow: 0 0 20px rgba(255, 204, 0, 0.5)"
+        >
+          Biz Bilan Bog'lanish
+        </button>
+      </div>
     </section>
 
-    <!-- Xizmatlar bloklari (image_994b03.png dagi kabi) -->
-    <section class="services">
-        <div class="s-container">
-            <div class="s-box yellow">
-                <div class="s-content">
-                    <h3>EKSKAVATOR</h3>
-                    <p>Qazish, sindirish va yer tayyorlash</p>
-                </div>
-                <div class="s-number">01</div>
-            </div>
-            <div class="s-box black">
-                <div class="s-content">
-                    <h3>SOMASVAL</h3>
-                    <p>Katta hajmdagi yuklarni tashish</p>
-                </div>
-                <div class="s-number">02</div>
-            </div>
-            <div class="s-box yellow">
-                <div class="s-content">
-                    <h3>KRAN</h3>
-                    <p>Materiallarni ko'tarish va o'rnatish</p>
-                </div>
-                <div class="s-number">03</div>
-            </div>
+    <section class="services-section" id="services">
+      <h2 class="service-title">BIZNING XIZMATLAR</h2>
+
+      <div class="service-card">
+        <div class="service-number">01</div>
+        <div class="service-content">
+          <h3>Ekskavator</h3>
+          <ul>
+            <li>1. Qazish (Kotlavan, ariq, chuqur)</li>
+            <li>2. Yuk tashish va yuklash</li>
+            <li>3. Hududni tozalash</li>
+            <li>4. Yer tekislash va tayyorlash</li>
+            <li>5. Tosh va betonni sindirish (Lomboz)</li>
+          </ul>
         </div>
+      </div>
+
+      <div class="service-card reverse">
+        <div class="service-number">02</div>
+        <div class="service-content">
+          <h3>Somasval</h3>
+          <ul>
+            <li>1. Qurilish chiqindilarini tashish</li>
+            <li>2. Yuk bo'shatish xizmati</li>
+            <li>3. Qurilish materiallarini yetkazib berish</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-number">03</div>
+        <div class="service-content">
+          <h3>Kran</h3>
+          <ul>
+            <li>1. Og'ir yuklarni ko'tarish va tushirish</li>
+            <li>2. Konstruksiyalarni montaj qilish</li>
+            <li>3. Materiallarni balandlikka yetkazish</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <div class="main-layout">
-        <aside class="filter-sidebar">
-            <div class="filter-box">
-                <h3>🔍 QIDIRUV</h3>
-                <div class="filter-item">
-                    <label>Vazn: <span id="weight-text">50</span> t</label>
-                    <input type="range" id="weight-range" min="5" max="50" value="50" oninput="renderData()">
-                </div>
-                <div class="filter-item">
-                    <label>Yurish tizimi:</label>
-                    <div class="chip-container">
-                        <button class="chip active" onclick="setType('all', this)">Barchasi</button>
-                        <button class="chip" onclick="setType('Balonli', this)">Balonli</button>
-                        <button class="chip" onclick="setType('Sepli', this)">Sepli</button>
-                    </div>
-                </div>
-            </div>
-        </aside>
+    <section class="volvo-section" id="volvo">
+      <h2 style="text-align: center; font-size: 2.5rem; font-weight: 900">
+        VOLVO TEXNIKALARI
+      </h2>
+      <div class="volvo-grid">
+        <div class="volvo-card">
+          <h3>Volvo 60</h3>
+          <p>Kichik va o'rta hajmdagi ishlar uchun.</p>
+        </div>
+        <div class="volvo-card">
+          <h3>Volvo 140</h3>
+          <p>Universal quvvat va tezlik.</p>
+        </div>
+        <div class="volvo-card">
+          <h3>Volvo 145</h3>
+          <p>Yuqori unumdorlikka ega texnika.</p>
+        </div>
+        <div class="volvo-card">
+          <h3>Volvo 210</h3>
+          <p>Eng og'ir kotlavan va buzish ishlari uchun.</p>
+        </div>
+      </div>
+    </section>
 
-        <section class="catalog-grid" id="catalog"></section>
-    </div>
+    <section class="contact-container" id="contact-form">
+      <div class="comment-section">
+        <h2>Xabar yo'llang</h2>
+        <p>
+          Xizmat turi va joyini yozib qoldiring, biz sizga aloqaga chiqamiz.
+        </p>
+        <br />
+        <form id="tg-form" class="comment-form">
+          <input type="text" id="name" placeholder="Ismingiz" required>
+          <input type="tel" id="phone" placeholder="Telefon raqamingiz" required>
+          <textarea id="message" rows="4" placeholder="Qanday xizmat kerak? (masalan 5 metrli chuqur qazish kerak)"></textarea>
+          <button type="submit" class="btn">Yuborish</button>
+      </form>
+      </div>
 
-    <!-- Ijtimoiy tarmoqlar -->
-    <div class="social-side">
-        <a href="https://t.me/Otabek8677" class="soc-btn tg"><i class="fab fa-telegram-plane"></i> <span>Telegram</span></a>
-        <a href="https://instagram.com/otabek_volvo" class="soc-btn in"><i class="fab fa-instagram"></i> <span>Instagram</span></a>
-        <a href="https://wa.me/998770909020" class="soc-btn wa"><i class="fab fa-whatsapp"></i> <span>WhatsApp</span></a>
-    </div>
+      <div class="social-section">
+        <h2>Murojaat uchun</h2>
+        <p>Ijtimoiy tarmoqlarimiz orqali 24/7 bog'lanishingiz mumkin:</p>
+        <div class="social-links">
+          <a href="https://t.me/Otabek8677" target="_blank"
+            ><i class="fab fa-telegram"></i
+          ></a>
+          <a
+            href="https://www.instagram.com/spetstexnika.bor?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+            target="_blank"
+            ><i class="fab fa-instagram"></i
+          ></a>
+          <a href="https://wa.me/+998998788677" target="_blank"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+          <a href="tel:+998770909020"><i class="fas fa-phone"></i></a>
+        </div>
+        <br /><br />
+        <p><strong>Ish vaqti:</strong> Dam olish kunlarisiz</p>
+        <p><strong>Xizmat ko'rsatish hududi:</strong>Toshkent shaxar</p>
+      </div>
+    </section>
 
-    <script src="app.js"></script>
-</body>
+    <footer>
+      <p>&copy; 2026 Spetstexnika Bor | barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+      const themeBtn = document.getElementById("theme-btn");
+      const body = document.body;
+      const icon = themeBtn.querySelector("i");
+
+      // Dark Mode funksiyasi
+      themeBtn.addEventListener("click", () => {
+        if (body.hasAttribute("data-theme")) {
+          body.removeAttribute("data-theme");
+          icon.className = "fas fa-moon";
+          localStorage.setItem("theme", "light");
+        } else {
+          body.setAttribute("data-theme", "dark");
+          icon.className = "fas fa-sun";
+          localStorage.setItem("theme", "dark");
+        }
+      });
+
+      // Avvalgi tanlovni tekshirish
+      if (localStorage.getItem("theme") === "dark") {
+        body.setAttribute("data-theme", "dark");
+        icon.className = "fas fa-sun";
+      }
+    </script>
+  </body>
 </html>
